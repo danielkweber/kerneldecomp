@@ -1,5 +1,5 @@
 /-
-  Mathlib upgrade of notes/2026-06-09-kernel-decomposition.lean (lifeos).
+  Mathlib upgrade of the zero-dependency core-Lean proof in Standalone.lean.
 
   Closes the residual fidelity gaps identified in the audit:
 
@@ -84,7 +84,7 @@ theorem sumF_eq_zero_iff_NNReal {W : Type v} (gs : List (W → ℝ≥0)) (x : W)
     sumF gs x = 0 ↔ ∀ g ∈ gs, g x = 0 := by
   induction gs with
   | nil => simp [sumF]
-  | cons g gs ih => simp [sumF, add_eq_zero, ih]
+  | cons g gs ih => simp [sumF, ih]
 
 /- ------------------------------------------------------------------
    QUICK WIN 3: "extensions off W are free." The original problem had

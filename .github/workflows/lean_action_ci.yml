@@ -5,11 +5,8 @@ on:
   pull_request:
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
-  contents: read # Read access to repository contents
-  pages: write # Write access to GitHub Pages
-  id-token: write # Write access to ID tokens
+  contents: read
 
 jobs:
   build:
@@ -17,5 +14,9 @@ jobs:
 
     steps:
       - uses: actions/checkout@v5
+      # Installs the pinned toolchain, fetches the prebuilt mathlib cache,
+      # and runs `lake build` (which checks Kerneldecomp/KernelDecomposition.lean).
       - uses: leanprover/lean-action@v1
-      - uses: leanprover-community/docgen-action@v1
+      # Also check the zero-dependency standalone proof.
+      - name: Check the standalone (zero-dependency) proof
+        run: lake env lean Standalone.lean

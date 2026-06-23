@@ -6,7 +6,9 @@ defaultTargets = ["Kerneldecomp"]
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
 relaxedAutoImplicit = false
-weak.linter.mathlibStandardSet = true
+# mathlibStandardSet enables mathlib's *contribution* house-style linters
+# (copyright-header format, etc.) — noise for a standalone proof repo, so off.
+weak.linter.mathlibStandardSet = false
 maxSynthPendingDepth = 3
 
 [[require]]
